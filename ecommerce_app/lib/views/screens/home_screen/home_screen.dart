@@ -1,4 +1,6 @@
-import 'package:e_commerce/veiws/screens/detail_screen/detail_screen.dart';
+
+import 'package:ecommerce_app/views/screens/notifications_screen.dart';
+import 'package:ecommerce_app/views/screens/settings_screen.dart';
 import 'package:flutter/material.dart';
 
 /// -------------------------------
@@ -124,7 +126,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             style: TextStyle(color: Colors.grey, fontSize: 12),
                           ),
                           Text(
-                            "Besnik Doe",
+                            "Rabia Zafar",
                             style: TextStyle(
                               fontWeight: FontWeight.w600,
                               fontSize: 16,
@@ -136,9 +138,45 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                   Row(
                     children: [
-                      _roundIconButton("assets/images/bell icon.png"),
-                      const SizedBox(width: 8),
-                      _roundIconButton("assets/images/ic_menu.png"),
+                     
+                     ///here i take notification ican
+                       InkWell(
+                        onTap: () {
+                           Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const NotificationScreen()),
+                );
+                
+
+                    },
+                         child: Padding(
+                           padding: const EdgeInsets.symmetric(horizontal: 12.0),
+                          child: Icon(Icons.notification_add),
+                                               ),
+                       ),
+
+
+                
+                    const SizedBox(width: 8),
+
+                      ///here i take settings ican
+
+
+                       InkWell(
+                        onTap: (){
+                           Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const SettingsScreen()),
+                );
+
+
+
+                        },
+                         child: Padding(
+                           padding: const EdgeInsets.symmetric(horizontal: 6.0),
+                           child: Icon(Icons.settings),
+                         ),
+                       ),
                     ],
                   ),
                 ],
@@ -176,12 +214,12 @@ class _HomeScreenState extends State<HomeScreen> {
                   scrollDirection: Axis.horizontal,
                   children: const [
                     _OfferCard(
-                      image: "assets/images/home sceen_discount_1st_pic.png",
+                      image: "assets/images/discount card 1.png",
                       title: "25% Discount!",
                       buttonText: "Learn More",
                     ),
                     _OfferCard(
-                      image: "assets/images/home_screen_discount_2nd_pic.png",
+                      image: "assets/images/discount card 2.png",
                       title: "35% Discount!",
                       buttonText: "Shop Now",
                     ),
@@ -260,7 +298,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           context,
                           MaterialPageRoute(
                             builder: (_) => DetailScreen(
-                              image: "assets/images/greenish_grey chair.png",
+                              image: "assets/images/home_screen_chair_1.png",
                               title: "Fuji Arm Chair",
                               brand: "Hans J. Wegner",
                               price: "\$9.99",
@@ -269,14 +307,14 @@ class _HomeScreenState extends State<HomeScreen> {
                         );
                       },
                       child: const _ProductBig(
-                        image: "assets/images/greenish_grey chair.png",
+                        image: "assets/images/home_screen_chair_1.png",
                         title: "Fuji Arm Chair",
                         brand: "Hans J. Wegner",
                         price: "\$9.99",
                       ),
                     ),
                     const _ProductBig(
-                      image: "assets/images/yellow_chair.png",
+                      image: "assets/images/home screen yellow chair 2.png",
                       title: "Ox Mathis Chair",
                       brand: "Hans J. Wegner",
                       price: "\$9.99",
@@ -296,13 +334,13 @@ class _HomeScreenState extends State<HomeScreen> {
                   scrollDirection: Axis.horizontal,
                   children: const [
                     _ProductSmall(
-                      image: "assets/images/home_swoon lounge.png",
+                      image: "assets/images/homescreen chair 3.png",
                       title: "Swoon Lounge",
                       brand: "Fredericia",
                       price: "\$136.79",
                     ),
                     _ProductSmall(
-                      image: "assets/images/prod_tokyo.jpg",
+                      image: "assets/images/home screen chair 4.png",
                       title: "Tokyo Chair",
                       brand: "Cassina",
                       price: "\$149.99",
@@ -352,10 +390,10 @@ class _CategoryItem {
 }
 
 const _categories = <_CategoryItem>[
-  _CategoryItem("assets/images/arm chair.png", "Armchair"),
-  _CategoryItem("assets/images/sofa.png", "Sofa"),
-  _CategoryItem("assets/images/bed.png", "Bed"),
-  _CategoryItem("assets/images/light.png", "Light"),
+  _CategoryItem("assets/images/crafty_f_arm_chair.png","Arm Chair"),
+  _CategoryItem("assets/images/crafty_F_sofa.png", "Sofa"),
+  _CategoryItem("assets/images/crafty_f_Bed.png", "Bed"),
+  _CategoryItem("assets/images/craft_f_light.png", "Light"),
 ];
 
 // ---- WIDGETS ----
